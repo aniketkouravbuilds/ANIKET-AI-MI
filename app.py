@@ -7,7 +7,6 @@ import torch
 
 from train import CLASSES, MODEL_PATH, extract_features, get_extractor, train_and_save
 
-# --- Waste Bin Configuration (matches your train.py classes) ---
 BIN_STYLE = {
     "wet": {
         "bin": "Green Bin",
@@ -37,15 +36,12 @@ BIN_STYLE = {
         "tip": "Empty and rinse containers before placing in the Yellow Bin.",
     },
 }
-
-# --- Page Config ---
 st.set_page_config(
     page_title="Group 13 — Household Waste Sorter",
     page_icon="♻️",
     layout="wide",
 )
 
-# --- Custom Styling (Matches Dashboard Mockup) ---
 st.markdown(
     """
     <style>
@@ -229,8 +225,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-
-# --- Model Loading ---
 @st.cache_resource
 def load_vision_model():
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -258,7 +252,6 @@ device_name = "CUDA GPU" if torch.cuda.is_available() else "CPU"
 num_samples = bundle.get("num_samples", "N/A")
 test_acc = bundle["test_accuracy"]
 
-# --- Top Navigation Header ---
 st.markdown(
     """
     <div class="top-bar">
@@ -275,7 +268,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# --- Navigation Tabs ---
 tab_dashboard, tab_perf, tab_guide = st.tabs(
     ["🗂️ Sorter Dashboard", "📊 Model Performance", "🗺️ Ward Guide"]
 )
